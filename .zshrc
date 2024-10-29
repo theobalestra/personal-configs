@@ -1,4 +1,4 @@
-eval "$(oh-my-posh init zsh)"
+eval "$(oh-my-posh init zsh --config $HOME/Dev/personal-configs/zsh-theme.omp.json)"
 
 alias ls="lsd"
 alias watch="watch "
