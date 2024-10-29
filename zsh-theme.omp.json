@@ -1,0 +1,223 @@
+{
+	"$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+	"blocks": [
+		{
+			"alignment": "left",
+			"newline": true,
+			"segments": [
+				{
+					"background": "#326CE5",
+					"foreground": "#011627",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#326CE5>\ue0b2</>",
+					"type": "kubectl",
+					"template": " \udb84\udcfe {{.Context}}{{if .Namespace}} :: {{.Namespace}}{{end}} ",
+					"properties": {
+						"context_aliases": {
+							"prod-us-east1-layer-0-public": "Prod L0",
+							"prod-us-east1-layer-1-public": "Prod L1",
+							"prod-us-east1-layer-2-public": "Prod L2",
+							"prod-us-east1-layer-3-public": "Prod L3",
+							"stag-us-east1-monolith": "Staging",
+							"local-k3s": "Home Network"
+						}
+					}
+				},
+				{
+					"background": "#FEF5ED",
+					"foreground": "#011627",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"template": " \udb84\uddf6 {{ .Project }} ",
+					"trailing_diamond": "<transparent,#FEF5ED>\ue0b2</>",
+					"type": "gcp"
+				},
+				{
+					"background": "#000000",
+					"foreground": "#ffffff",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"template": "\ue266 MEM: {{ round .PhysicalPercentUsed .Precision }}% | {{ (div ((sub .PhysicalTotalMemory .PhysicalAvailableMemory)|float64) 1073741824.0) }}/{{ (div .PhysicalTotalMemory 1073741824.0) }}GB \ue266 ",
+					"trailing_diamond": "<transparent,#000000>\ue0b2</>",
+					"type": "sysinfo"
+				},
+				{
+					"background": "#575656",
+					"foreground": "#d6deeb",
+					"leading_diamond": "\ue0b2",
+					"properties": {
+						"style": "roundrock",
+						"threshold": 0
+					},
+					"style": "diamond",
+					"template": " {{ .FormattedMs }} ",
+					"trailing_diamond": "\ue0b0",
+					"type": "executiontime"
+				}
+			],
+			"type": "prompt"
+		},
+		{
+			"alignment": "right",
+			"segments": [
+				{
+					"background": "#17D7A0",
+					"foreground": "#011627",
+					"leading_diamond": "\ue0b2",
+					"properties": {
+						"branch_icon": "\ue725 ",
+						"fetch_stash_count": true,
+						"fetch_status": true,
+						"fetch_upstream_icon": true,
+						"fetch_worktree_count": true
+					},
+					"style": "diamond",
+					"template": " {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ",
+					"trailing_diamond": "\ue0b0",
+					"type": "git"
+				}
+			],
+			"type": "prompt"
+		},
+		{
+			"alignment": "left",
+			"newline": true,
+			"segments": [
+				{
+					"background": "#000000",
+					"foreground": "#ffffff",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#000000>\ue0b2</>",
+					"type": "ipify",
+					"template": " {{ .IP }} ",
+					"properties": {
+						"cache_timeout": 5,
+						"http_timeout": 1000
+					}
+				},
+				{
+					"background": "#ffde57",
+					"foreground": "#011627",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#ffde57>\ue0b2</>",
+					"type": "python"
+				},
+				{
+					"background": "#cc0000",
+					"foreground": "#011627",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#cc0000>\ue0b2</>",
+					"type": "ruby",
+					"template": "  {{ .Full }} "
+				},
+				{
+					"background": "#4e2a8e",
+					"foreground": "#ffffff",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#4e2a8e>\ue0b2</>",
+					"type": "elixir",
+					"template": "  {{ .Full }} "
+				},
+				{
+					"background": "#592c8d",
+					"foreground": "#ffffff",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#592c8d>\ue0b2</>",
+					"type": "dotnet",
+					"template": "  {{ .Full }} "
+				},
+				{
+					"background": "#84ba64",
+					"foreground": "#000000",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#84ba64>\ue0b2</>",
+					"type": "node",
+					"template": "  {{ .Full }} "
+				},
+				{
+					"background": "#58c4dc",
+					"foreground": "#000000",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#58c4dc>\ue0b2</>",
+					"type": "react",
+					"template": "  {{ .Full }} "
+				},
+				{
+					"background": "#1DB954",
+					"foreground": "#011627",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"properties": {
+						"playing_icon": " ",
+						"paused_icon": " ",
+						"stopped_icon": " "
+					},
+					"trailing_diamond": "<transparent,#1DB954>\ue0b2</>",
+					"type": "spotify"
+				}
+			],
+			"type": "prompt"
+		},
+		{
+			"alignment": "left",
+			"newline": true,
+			"segments": [
+				{
+					"style": "plain",
+					"template": "\u256d\u2500",
+					"type": "text"
+				},
+				{
+					"properties": {
+						"time_format": "15:04"
+					},
+					"style": "plain",
+					"template": " \u2665 {{ .CurrentDate | date .Format }} |",
+					"type": "time"
+				},
+				{
+					"style": "plain",
+					"template": " \uf292 ",
+					"type": "root"
+				},
+				{
+					"properties": {
+						"folder_icon": "\uf07b ",
+						"folder_separator_icon": " \uf061 ",
+						"home_icon": "\ueb06 "
+					},
+					"style": "plain",
+					"template": " {{ .Path }} ",
+					"type": "path"
+				}
+			],
+			"type": "prompt"
+		},
+		{
+			"alignment": "left",
+			"newline": true,
+			"segments": [
+				{
+					"properties": {
+						"always_enabled": true
+					},
+					"style": "plain",
+					"template": "\u2570\u2500 ",
+					"type": "status"
+				}
+			],
+			"type": "prompt"
+		}
+	],
+	"console_title_template": "{{ .Folder }}",
+	"version": 2
+}
+
