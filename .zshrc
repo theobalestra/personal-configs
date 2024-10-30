@@ -1,6 +1,11 @@
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt appendhistory
+
 eval "$(oh-my-posh init zsh --config $HOME/Dev/personal-configs/zsh-theme.omp.json)"
 
-alias ls="lsd"
+alias ls="lsd -a"
 alias watch="watch "
 alias k="kubectl"
 
@@ -13,7 +18,7 @@ dockersize() {
 
 cd() {
 	builtin cd "$@"
-	lsd
+	lsd -a
 }
 
 c() {
