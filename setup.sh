@@ -38,6 +38,16 @@ install_nvm() {
     fi
 }
 
+install_coursier() {
+    which -s cs
+    if [ $? != 0 ] ; then
+        echo "Already have coursier"
+    else
+       brew_install coursier
+       coursier setup
+    fi
+}
+
 source_zsh() {
     echo "source \$HOME/Dev/personal-configs/.zshrc" > ~/.zshrc
     source ~/.zshrc
@@ -55,5 +65,6 @@ brew_install jandedobbeleer/oh-my-posh/oh-my-posh
 
 login_github
 install_nvm
+install_coursier
 
 source_zsh
