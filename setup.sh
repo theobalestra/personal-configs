@@ -62,8 +62,6 @@ brew_install tree
 brew_install gh
 # oh-my-posh
 brew_install jandedobbeleer/oh-my-posh/oh-my-posh
-#neovim
-brew_install neovim
 
 login_github
 install_nvm
