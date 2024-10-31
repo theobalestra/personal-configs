@@ -62,6 +62,8 @@ brew_install tree
 brew_install gh
 # oh-my-posh
 brew_install jandedobbeleer/oh-my-posh/oh-my-posh
+#stats
+brew_install stats
 
 login_github
 install_nvm
