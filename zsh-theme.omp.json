@@ -34,14 +34,40 @@
 					"type": "gcp"
 				},
 				{
+					"background": "#17D7A0",
+					"foreground": "#011627",
+					"leading_diamond": "\ue0b2",
+					"properties": {
+						"branch_icon": "\ue725 ",
+						"fetch_stash_count": true,
+						"fetch_status": true,
+						"fetch_upstream_icon": true,
+						"fetch_worktree_count": true
+					},
+					"style": "diamond",
+					"template": " {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ",
+					"trailing_diamond": "\ue0b0",
+					"type": "git"
+				},
+				{
 					"background": "#000000",
 					"foreground": "#ffffff",
-					"leading_diamond": "\ue0b2",
+					"leading_diamond": "<transparent,#000000>\ue0b0</>",
 					"style": "diamond",
-					"template": "\ue266 MEM: {{ round .PhysicalPercentUsed .Precision }}% | {{ (div ((sub .PhysicalTotalMemory .PhysicalAvailableMemory)|float64) 1073741824.0) }}/{{ (div .PhysicalTotalMemory 1073741824.0) }}GB \ue266 ",
 					"trailing_diamond": "<transparent,#000000>\ue0b2</>",
-					"type": "sysinfo"
-				},
+					"type": "ipify",
+					"template": " {{ .IP }} ",
+					"properties": {
+						"cache_timeout": 5,
+						"http_timeout": 1000
+					}
+				}
+			],
+			"type": "prompt"
+		},
+		{
+			"alignment": "right",
+			"segments": [
 				{
 					"background": "#575656",
 					"foreground": "#d6deeb",
@@ -59,44 +85,9 @@
 			"type": "prompt"
 		},
 		{
-			"alignment": "right",
-			"segments": [
-				{
-					"background": "#17D7A0",
-					"foreground": "#011627",
-					"leading_diamond": "\ue0b2",
-					"properties": {
-						"branch_icon": "\ue725 ",
-						"fetch_stash_count": true,
-						"fetch_status": true,
-						"fetch_upstream_icon": true,
-						"fetch_worktree_count": true
-					},
-					"style": "diamond",
-					"template": " {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ",
-					"trailing_diamond": "\ue0b0",
-					"type": "git"
-				}
-			],
-			"type": "prompt"
-		},
-		{
 			"alignment": "left",
 			"newline": true,
 			"segments": [
-				{
-					"background": "#000000",
-					"foreground": "#ffffff",
-					"leading_diamond": "\ue0b2",
-					"style": "diamond",
-					"trailing_diamond": "<transparent,#000000>\ue0b2</>",
-					"type": "ipify",
-					"template": " {{ .IP }} ",
-					"properties": {
-						"cache_timeout": 5,
-						"http_timeout": 1000
-					}
-				},
 				{
 					"background": "#ffde57",
 					"foreground": "#011627",
@@ -149,19 +140,6 @@
 					"trailing_diamond": "<transparent,#58c4dc>\ue0b2</>",
 					"type": "react",
 					"template": "  {{ .Full }} "
-				},
-				{
-					"background": "#1DB954",
-					"foreground": "#011627",
-					"leading_diamond": "\ue0b2",
-					"style": "diamond",
-					"properties": {
-						"playing_icon": " ",
-						"paused_icon": " ",
-						"stopped_icon": " "
-					},
-					"trailing_diamond": "<transparent,#1DB954>\ue0b2</>",
-					"type": "spotify"
 				}
 			],
 			"type": "prompt"

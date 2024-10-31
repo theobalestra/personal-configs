@@ -62,9 +62,13 @@ brew_install tree
 brew_install gh
 # oh-my-posh
 brew_install jandedobbeleer/oh-my-posh/oh-my-posh
+#neovim
+brew_install neovim
 
 login_github
 install_nvm
 install_coursier
+
+# install jdk: https://download.oracle.com/java/21/latest/jdk-21_macos-aarch64_bin.dmg
 
 source_zsh
