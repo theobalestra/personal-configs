@@ -1,11 +1,20 @@
 #!/bin/sh
 
 brew_install() {
-    echo "\nInstalling $1"
     if brew list $1 > /dev/null 2>&1; then
-        echo "${1} is already installed"
+        echo "[Installed] $1 is already installed"
     else
-        brew install $1 && echo "$1 is installed"
+	echo "\n[Installing] $1"
+        brew install $1 && echo "[Installed] $1 is installed"
+    fi
+}
+
+brew_install_cask() {
+    if brew list $1 > /dev/null 2>&1; then
+        echo "[Installed] $1 is already installed"
+    else
+        echo "\n[Installing] $1"
+        brew install --cask $1 && echo "[Installed] $1 is installed"
     fi
 }
 
@@ -49,21 +58,32 @@ install_coursier() {
 }
 
 source_zsh() {
-    echo "source \$HOME/Dev/personal-configs/.zshrc" > ~/.zshrc
-    source ~/.zshrc
+ 	if [ "{$SOURCE_ZSH}" == "1" ]; then
+    		echo "source \$HOME/Dev/personal-configs/.zshrc" > ~/.zshrc
+    		source ~/.zshrc
+	fi
 }
 
 install_homebrew
-# lsd
-brew_install lsd
-#tree
-brew_install tree
-# Github
+
+brew_install bat
+brew_install diff-so-fancy
 brew_install gh
-# oh-my-posh
+brew_install helm
+brew_install htop
+brew_install jq
+brew_install kubernetes-cli
+brew_install lsd
 brew_install jandedobbeleer/oh-my-posh/oh-my-posh
-#stats
+brew_install speedtest_cli
 brew_install stats
+brew_install tree
+brew_install terraform
+brew_install watch
+brew_install zsh-autosuggestions
+
+brew_install_cask discord
+brew_install_cask spotify
 
 login_github
 install_nvm
