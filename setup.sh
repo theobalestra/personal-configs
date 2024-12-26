@@ -18,6 +18,10 @@ brew_install_cask() {
     fi
 }
 
+mas_install() {
+	mas install $1
+}
+
 install_homebrew() {
     which -s brew
     if [ $? != 0 ] ; then
@@ -66,24 +70,32 @@ source_zsh() {
 
 install_homebrew
 
-brew_install bat
-brew_install diff-so-fancy
-brew_install gh
-brew_install helm
-brew_install htop
-brew_install jq
-brew_install kubernetes-cli
-brew_install lsd
-brew_install jandedobbeleer/oh-my-posh/oh-my-posh
-brew_install speedtest_cli
-brew_install stats
-brew_install tree
-brew_install terraform
-brew_install watch
+brew_install bat &
+brew_install diff-so-fancy &
+brew_install gh &
+brew_install helm &
+brew_install htop &
+brew_install jq &
+brew_install kubernetes-cli &
+brew_install lsd &
+brew_install mas &
+brew_install jandedobbeleer/oh-my-posh/oh-my-posh &
+brew_install rbenv &
+brew_install speedtest_cli &
+brew_install stats &
+brew_install tree &
+brew_install terraform &
+brew_install watch &
+brew_install watchman &
+brew_install yarn &
 brew_install zsh-autosuggestions
 
-brew_install_cask discord
+brew_install_cask discord &
 brew_install_cask spotify
+
+mas_install 1569813296 & #1Password
+mas_install 441258766 & #Magnet
+mas_install 1276493162 #Remarkable
 
 login_github
 install_nvm
