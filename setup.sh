@@ -51,13 +51,12 @@ install_nvm() {
     fi
 }
 
-install_coursier() {
-    which -s cs
-    if [ $? != 0 ] ; then
-        echo "Already have coursier"
+install_opencode() {
+    if type 'opencode' 2>/dev/null | grep -q 'function'
+    then
+       echo 'opencode already installed'
     else
-       brew_install coursier
-       coursier setup
+        curl -fsSL https://opencode.ai/install | bash
     fi
 }
 
@@ -70,8 +69,11 @@ source_zsh() {
 
 install_homebrew
 
+brew_install 1password-cli &
 brew_install bat &
+brew_install bufbuild/buf/buf &
 brew_install diff-so-fancy &
+brew_install exercism &
 brew_install gh &
 brew_install helm &
 brew_install htop &
@@ -80,6 +82,8 @@ brew_install kubernetes-cli &
 brew_install lsd &
 brew_install mas &
 brew_install jandedobbeleer/oh-my-posh/oh-my-posh &
+brew_install pnpm &
+brew_install protobuf &
 brew_install rbenv &
 brew_install speedtest_cli &
 brew_install stats &
@@ -88,9 +92,12 @@ brew_install terraform &
 brew_install watch &
 brew_install watchman &
 brew_install yarn &
+brew_install zig &
 brew_install zsh-autosuggestions
 
 brew_install_cask discord &
+brew_install_cask ghostty &
+brew_install_cask postman &
 brew_install_cask spotify
 
 mas_install 1569813296 & #1Password
@@ -99,7 +106,7 @@ mas_install 1276493162 #Remarkable
 
 login_github
 install_nvm
-install_coursier
+install_opencode
 
 # install jdk: https://download.oracle.com/java/21/latest/jdk-21_macos-aarch64_bin.dmg
 
