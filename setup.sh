@@ -42,12 +42,12 @@ login_github() {
     fi
 }
 
-install_nvm() {
-    which -s nvm
+install_mise() {
+    which -s mise
     if [ $? != 0 ] ; then
-        echo "Already have nvm"
+        echo "Already have mise"
     else
-        curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+        curl https://mise.run | sh
     fi
 }
 
@@ -72,8 +72,9 @@ install_homebrew
 brew_install 1password-cli &
 brew_install bat &
 brew_install bufbuild/buf/buf &
+brew_install cmake &
 brew_install diff-so-fancy &
-brew_install exercism &
+brew_install ffmpeg &
 brew_install gh &
 brew_install helm &
 brew_install htop &
@@ -81,10 +82,10 @@ brew_install jq &
 brew_install kubernetes-cli &
 brew_install lsd &
 brew_install mas &
+brew_install ngrok &
 brew_install jandedobbeleer/oh-my-posh/oh-my-posh &
 brew_install pnpm &
 brew_install protobuf &
-brew_install rbenv &
 brew_install speedtest_cli &
 brew_install stats &
 brew_install tree &
@@ -105,7 +106,7 @@ mas_install 441258766 & #Magnet
 mas_install 1276493162 #Remarkable
 
 login_github
-install_nvm
+install_mise
 install_opencode
 
 # install jdk: https://download.oracle.com/java/21/latest/jdk-21_macos-aarch64_bin.dmg
