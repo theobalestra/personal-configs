@@ -1,0 +1,10 @@
+// Documentation at https://www.sublimetext.com/docs/color_schemes.html
+{
+	"variables": {
+		"--yellowish": "#e6b450",
+		"--greenish": "#aad94c",
+		"--redish": "#f07178"
+	},
+	"globals": {},
+	"rules": []
+}

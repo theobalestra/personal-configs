@@ -1,0 +1,16 @@
+// Settings in here override those in "Default/Preferences.sublime-settings",
+// and are overridden in turn by syntax-specific settings.
+{
+	"ignored_packages": [
+		"Vintage",
+	],
+	"index_files": true,
+	"font_face": "Hack Nerd Font Mono",
+	"font_size": 11,
+	"theme": "ayu-dark.sublime-theme",
+	"color_scheme": "ayu-dark.sublime-color-scheme",
+	"auto_close_tags": true,
+	"auto_complete": true,
+	"update_check": true,
+	"file_icon_theme": "A File Icon.sublime-file-icons",
+}

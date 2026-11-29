@@ -1,0 +1,17 @@
+// Documentation at https://www.sublimetext.com/docs/color_schemes.html
+{
+	"variables": {},
+	"globals": {},
+	"rules": [
+		{
+			"name": "Templ Function Definitions",
+			"scope": "entity.name.function.templ, entity.name.type.component.templ",
+			"foreground": "var(pink)"
+		},
+		{
+			"name": "Templ Component Calls",
+			"scope": "variable.function.templ, meta.component.call.templ",
+			"foreground": "var(cyan)"
+		}
+	]
+}

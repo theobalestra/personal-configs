@@ -1,0 +1,11 @@
+{
+	"commands": [
+		{
+			"title": "Antigravity",
+			"cmd": "agy",
+			"args": [
+				"acp"
+			]
+		}
+	]
+}

@@ -74,6 +74,16 @@ link_vimrc() {
     ln -sf "$HOME/Dev/personal-configs/.vimrc" ~/.vimrc
 }
 
+link_sublime() {
+    sublime_dir="$HOME/Library/Application Support/Sublime Text"
+    target="$sublime_dir/Packages/User"
+    mkdir -p "$sublime_dir/Packages"
+    if [ -d "$target" ] && [ ! -L "$target" ]; then
+        mv "$target" "$sublime_dir/previous-user-packages.bak"
+    fi
+    ln -sfn "$HOME/Dev/personal-configs/sublime/User" "$target"
+}
+
 install_homebrew
 install_antigravity
 
@@ -98,6 +108,7 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew install \
 HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask \
     1password-cli \
     discord \
+    font-hack-nerd-font \
     ghostty \
     ngrok \
     orbstack \
@@ -116,3 +127,4 @@ install_mise
 
 source_zsh
 link_vimrc
+link_sublime

@@ -1,0 +1,9 @@
+// SublimeLinter Settings - User
+{
+	"debug": true,
+	"paths": {
+		"osx": [
+			"~/.local/share/mise/shims"
+		]
+	},
+}

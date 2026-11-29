@@ -1,1 +1,11 @@
+.DS_Store
 .sublime
+sublime/User/Terminus.hidden-color-scheme
+sublime/User/.sublime/
+sublime/User/.FileManager/
+sublime/User/GitSavvy/
+sublime/User/Terminus/
+sublime/User/Package Control.user-ca-bundle
+sublime/User/Package Control.cache/
+sublime/User/*.last-run
+sublime/User/*.sublime-session
