@@ -3,9 +3,24 @@ HISTSIZE=10000
 SAVEHIST=10000
 setopt appendhistory
 
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="/Applications/Sublime Text.app/Contents/SharedSupport/bin:$PATH"
+
+if [ -d "$HOME/vcpkg" ]; then
+	export VCPKG_ROOT="$HOME/vcpkg"
+	export PATH="$VCPKG_ROOT:$PATH"
+fi
+
 eval "$(oh-my-posh init zsh --config $HOME/Dev/personal-configs/zsh-theme.omp.json)"
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-eval "$(/Users/theobalestra/.local/bin/mise activate zsh)"
+eval "$(mise activate zsh)"
+
+autoload -Uz compinit && compinit
+autoload -U +X bashcompinit && bashcompinit
+
+if command -v terraform > /dev/null 2>&1; then
+	complete -o nospace -C "$(command -v terraform)" terraform
+fi
 
 alias cat="bat"
 alias ls="lsd -a"
@@ -13,24 +28,6 @@ alias watch="watch "
 alias k="kubectl"
 alias dev="cd $HOME/Dev"
 alias tree="tree -Ca"
-
-git config --global core.pager "diff-so-fancy | less --tabs=4 -RF"
-git config --global interactive.diffFilter "diff-so-fancy --patch"
-
-git config --global color.ui true
-
-git config --global color.diff-highlight.oldNormal    "red bold"
-git config --global color.diff-highlight.oldHighlight "red bold 52"
-git config --global color.diff-highlight.newNormal    "green bold"
-git config --global color.diff-highlight.newHighlight "green bold 22"
-
-git config --global color.diff.meta       "11"
-git config --global color.diff.frag       "magenta bold"
-git config --global color.diff.func       "146 bold"
-git config --global color.diff.commit     "yellow bold"
-git config --global color.diff.old        "red bold"
-git config --global color.diff.new        "green bold"
-git config --global color.diff.whitespace "red reverse"
 
 dockersize() {
 	docker manifest inspect -v "$1" | jq -c 'if type == "array" then .[] else . end' |  jq -r '[ ( .Descriptor.platform | [ .os, .architecture, .variant, ."os.version" ] | del(..|nulls) | join("/") ), ( [ ( .OCIManifest // .SchemaV2Manifest ).layers[].size ] | add ) ] | join(" ")' | numfmt --to iec --format '%.2f' --field 2 | sort | column -t ;
@@ -42,6 +39,6 @@ cd() {
 }
 
 c() {
-	code $HOME/$@
+	subl "$HOME/$@"
 }
 

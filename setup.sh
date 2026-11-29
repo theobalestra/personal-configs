@@ -1,23 +1,5 @@
 #!/bin/sh
 
-brew_install() {
-    if brew list --formula "$1" > /dev/null 2>&1; then
-        echo "[Installed] $1 is already installed"
-    else
-        echo "\n[Installing] $1"
-        HOMEBREW_NO_AUTO_UPDATE=1 brew install "$1" && echo "[Installed] $1 is installed"
-    fi
-}
-
-brew_install_cask() {
-    if brew list --cask "$1" > /dev/null 2>&1; then
-        echo "[Installed] $1 is already installed"
-    else
-        echo "\n[Installing] $1"
-        HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask "$1" && echo "[Installed] $1 is installed"
-    fi
-}
-
 mas_install() {
     if mas list | cut -d " " -f 1 | grep -q "^$1$"; then
         echo "[Installed] App Store app $1 is already installed"
@@ -28,12 +10,13 @@ mas_install() {
 }
 
 install_homebrew() {
-    which -s brew
-    if [ $? != 0 ] ; then
-        # Install Homebrew
+    if ! command -v brew > /dev/null 2>&1; then
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     else
         brew update
+    fi
+    if [ -x /opt/homebrew/bin/brew ]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
     fi
 }
 
@@ -48,7 +31,11 @@ login_github() {
 }
 
 install_antigravity() {
-  curl -fsSL https://antigravity.google/cli/install.sh | bash
+    if command -v agy > /dev/null 2>&1; then
+        echo "Already have antigravity"
+    else
+        curl -fsSL https://antigravity.google/cli/install.sh | bash
+    fi
 }
 
 install_mise() {
@@ -59,59 +46,73 @@ install_mise() {
     fi
 }
 
+configure_git() {
+    git config --global core.pager "diff-so-fancy | less --tabs=4 -RF"
+    git config --global interactive.diffFilter "diff-so-fancy --patch"
+    git config --global color.ui true
+    git config --global color.diff-highlight.oldNormal "red bold"
+    git config --global color.diff-highlight.oldHighlight "red bold 52"
+    git config --global color.diff-highlight.newNormal "green bold"
+    git config --global color.diff-highlight.newHighlight "green bold 22"
+    git config --global color.diff.meta "11"
+    git config --global color.diff.frag "magenta bold"
+    git config --global color.diff.func "146 bold"
+    git config --global color.diff.commit "yellow bold"
+    git config --global color.diff.old "red bold"
+    git config --global color.diff.new "green bold"
+    git config --global color.diff.whitespace "red reverse"
+}
+
 source_zsh() {
- 	if [ "$SOURCE_ZSH" = "1" ]; then
-    		echo "source \$HOME/Dev/personal-configs/.zshrc" > ~/.zshrc
-	fi
+    if [ "$SOURCE_ZSH" = "1" ]; then
+        line='source $HOME/Dev/personal-configs/.zshrc'
+        grep -qxF "$line" ~/.zshrc 2>/dev/null || echo "$line" >> ~/.zshrc
+    fi
+}
+
+link_vimrc() {
+    ln -sf "$HOME/Dev/personal-configs/.vimrc" ~/.vimrc
 }
 
 install_homebrew
 install_antigravity
 
-brew_install bat &
-brew_install bufbuild/buf/buf &
-brew_install cmake &
-brew_install diff-so-fancy &
-brew_install ffmpeg &
-brew_install gh &
-brew_install helm &
-brew_install htop &
-brew_install jq &
-brew_install kubernetes-cli &
-brew_install lsd &
-brew_install mas &
-brew_install mkcert &
-brew_install jandedobbeleer/oh-my-posh/oh-my-posh &
-brew_install sdl3 &
-brew_install tree &
-brew_install hashicorp/tap/terraform &
-brew_install watch &
-brew_install watchman &
-brew_install zig &
-brew_install zsh-autosuggestions
+HOMEBREW_NO_AUTO_UPDATE=1 brew install \
+    bat \
+    cmake \
+    diff-so-fancy \
+    ffmpeg \
+    gh \
+    htop \
+    jq \
+    lsd \
+    mas \
+    mkcert \
+    jandedobbeleer/oh-my-posh/oh-my-posh \
+    sdl3 \
+    tree \
+    watch \
+    watchman \
+    zsh-autosuggestions
 
-wait
+HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask \
+    1password-cli \
+    discord \
+    ghostty \
+    ngrok \
+    orbstack \
+    postman \
+    spotify \
+    stats \
+    sublime-text
 
-brew_install_cask 1password-cli &
-brew_install_cask discord &
-brew_install_cask ghostty &
-brew_install_cask ngrok &
-brew_install_cask orbstack &
-brew_install_cask postman &
-brew_install_cask spotify &
-brew_install_cask stats
-
-wait
-
-mas_install 1569813296 & #1Password
-mas_install 441258766 & #Magnet
+mas_install 1569813296 #1Password
+mas_install 441258766 #Magnet
 mas_install 1276493162 #Remarkable
 
-wait
-
 login_github
+configure_git
 install_mise
 
-# install jdk: https://download.oracle.com/java/21/latest/jdk-21_macos-aarch64_bin.dmg
-
 source_zsh
+link_vimrc

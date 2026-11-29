@@ -1,5 +1,8 @@
 {
 	"$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+	"upgrade": {
+		"notice": false
+	},
 	"blocks": [
 		{
 			"alignment": "left",
@@ -13,7 +16,7 @@
 					"trailing_diamond": "<transparent,#326CE5>\ue0b2</>",
 					"type": "kubectl",
 					"template": " \udb84\udcfe {{.Context}}{{if .Namespace}} :: {{.Namespace}}{{end}} ",
-					"properties": {
+					"options": {
 						"context_aliases": {
 							"prod-us-east1-layer-0-public": "Prod L0",
 							"prod-us-east1-layer-1-public": "Prod L1",
@@ -37,7 +40,7 @@
 					"background": "#17D7A0",
 					"foreground": "#011627",
 					"leading_diamond": "\ue0b2",
-					"properties": {
+					"options": {
 						"branch_icon": "\ue725 ",
 						"fetch_stash_count": true,
 						"fetch_status": true,
@@ -57,8 +60,11 @@
 					"trailing_diamond": "<transparent,#000000>\ue0b2</>",
 					"type": "ipify",
 					"template": " {{ .IP }} ",
-					"properties": {
-						"cache_timeout": 5,
+					"cache": {
+						"duration": "5m",
+						"strategy": "device"
+					},
+					"options": {
 						"http_timeout": 1000
 					}
 				}
@@ -72,7 +78,7 @@
 					"background": "#575656",
 					"foreground": "#d6deeb",
 					"leading_diamond": "\ue0b2",
-					"properties": {
+					"options": {
 						"style": "roundrock",
 						"threshold": 0
 					},
@@ -154,7 +160,7 @@
 					"type": "text"
 				},
 				{
-					"properties": {
+					"options": {
 						"time_format": "15:04"
 					},
 					"style": "plain",
@@ -167,7 +173,7 @@
 					"type": "root"
 				},
 				{
-					"properties": {
+					"options": {
 						"folder_icon": "\uf07b ",
 						"folder_separator_icon": " \uf061 ",
 						"home_icon": "\ueb06 "
@@ -184,7 +190,7 @@
 			"newline": true,
 			"segments": [
 				{
-					"properties": {
+					"options": {
 						"always_enabled": true
 					},
 					"style": "plain",
