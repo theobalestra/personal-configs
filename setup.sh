@@ -1,25 +1,30 @@
 #!/bin/sh
 
 brew_install() {
-    if brew list $1 > /dev/null 2>&1; then
+    if brew list --formula "$1" > /dev/null 2>&1; then
         echo "[Installed] $1 is already installed"
     else
-	echo "\n[Installing] $1"
-        brew install $1 && echo "[Installed] $1 is installed"
+        echo "\n[Installing] $1"
+        HOMEBREW_NO_AUTO_UPDATE=1 brew install "$1" && echo "[Installed] $1 is installed"
     fi
 }
 
 brew_install_cask() {
-    if brew list $1 > /dev/null 2>&1; then
+    if brew list --cask "$1" > /dev/null 2>&1; then
         echo "[Installed] $1 is already installed"
     else
         echo "\n[Installing] $1"
-        brew install --cask $1 && echo "[Installed] $1 is installed"
+        HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask "$1" && echo "[Installed] $1 is installed"
     fi
 }
 
 mas_install() {
-	mas install $1
+    if mas list | cut -d " " -f 1 | grep -q "^$1$"; then
+        echo "[Installed] App Store app $1 is already installed"
+    else
+        echo "\n[Installing] App Store app $1"
+        mas install "$1" && echo "[Installed] App Store app $1 is installed"
+    fi
 }
 
 install_homebrew() {
@@ -42,34 +47,27 @@ login_github() {
     fi
 }
 
+install_antigravity() {
+  curl -fsSL https://antigravity.google/cli/install.sh | bash
+}
+
 install_mise() {
-    which -s mise
-    if [ $? != 0 ] ; then
+    if command -v mise > /dev/null 2>&1; then
         echo "Already have mise"
     else
         curl https://mise.run | sh
     fi
 }
 
-install_opencode() {
-    if type 'opencode' 2>/dev/null | grep -q 'function'
-    then
-       echo 'opencode already installed'
-    else
-        curl -fsSL https://opencode.ai/install | bash
-    fi
-}
-
 source_zsh() {
- 	if [ "{$SOURCE_ZSH}" == "1" ]; then
+ 	if [ "$SOURCE_ZSH" = "1" ]; then
     		echo "source \$HOME/Dev/personal-configs/.zshrc" > ~/.zshrc
-    		source ~/.zshrc
 	fi
 }
 
 install_homebrew
+install_antigravity
 
-brew_install 1password-cli &
 brew_install bat &
 brew_install bufbuild/buf/buf &
 brew_install cmake &
@@ -82,32 +80,37 @@ brew_install jq &
 brew_install kubernetes-cli &
 brew_install lsd &
 brew_install mas &
-brew_install ngrok &
+brew_install mkcert &
 brew_install jandedobbeleer/oh-my-posh/oh-my-posh &
-brew_install pnpm &
-brew_install protobuf &
-brew_install speedtest_cli &
-brew_install stats &
+brew_install sdl3 &
 brew_install tree &
-brew_install terraform &
+brew_install hashicorp/tap/terraform &
 brew_install watch &
 brew_install watchman &
-brew_install yarn &
 brew_install zig &
 brew_install zsh-autosuggestions
 
+wait
+
+brew_install_cask 1password-cli &
 brew_install_cask discord &
 brew_install_cask ghostty &
+brew_install_cask ngrok &
+brew_install_cask orbstack &
 brew_install_cask postman &
-brew_install_cask spotify
+brew_install_cask spotify &
+brew_install_cask stats
+
+wait
 
 mas_install 1569813296 & #1Password
 mas_install 441258766 & #Magnet
 mas_install 1276493162 #Remarkable
 
+wait
+
 login_github
 install_mise
-install_opencode
 
 # install jdk: https://download.oracle.com/java/21/latest/jdk-21_macos-aarch64_bin.dmg
 
