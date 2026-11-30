@@ -39,6 +39,7 @@ install_antigravity() {
 }
 
 install_mise() {
+    export PATH="$HOME/.local/bin:$PATH"
     if command -v mise > /dev/null 2>&1; then
         echo "Already have mise"
     else
@@ -47,6 +48,7 @@ install_mise() {
 }
 
 configure_git() {
+    git config --global core.excludesfile "$HOME/Dev/personal-configs/.gitignore_global"
     git config --global core.pager "diff-so-fancy | less --tabs=4 -RF"
     git config --global interactive.diffFilter "diff-so-fancy --patch"
     git config --global color.ui true
@@ -84,6 +86,22 @@ link_sublime() {
     ln -sfn "$HOME/Dev/personal-configs/sublime/User" "$target"
 }
 
+link_mise() {
+    mkdir -p "$HOME/.config/mise"
+    ln -sf "$HOME/Dev/personal-configs/mise/config.toml" "$HOME/.config/mise/config.toml"
+}
+
+configure_macos() {
+    defaults write com.apple.dock autohide -bool true
+    defaults write NSGlobalDomain AppleShowAllExtensions -bool true
+    defaults write com.apple.finder AppleShowAllFiles -bool true
+    defaults write NSGlobalDomain KeyRepeat -int 2
+    defaults write NSGlobalDomain InitialKeyRepeat -int 15
+    defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
+    killall Dock
+    killall Finder
+}
+
 install_homebrew
 install_antigravity
 
@@ -110,6 +128,7 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask \
     discord \
     font-hack-nerd-font \
     ghostty \
+    google-chrome \
     ngrok \
     orbstack \
     postman \
@@ -117,14 +136,16 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask \
     stats \
     sublime-text
 
-mas_install 1569813296 #1Password
 mas_install 441258766 #Magnet
 mas_install 1276493162 #Remarkable
 
 login_github
 configure_git
+configure_macos
 install_mise
 
 source_zsh
 link_vimrc
 link_sublime
+link_mise
+mise install
