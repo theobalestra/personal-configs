@@ -46,6 +46,10 @@ c() {
 	subl "$HOME/$@"
 }
 
+clear_merged_branches() {
+    git branch --merged | grep -v "\*" | xargs git branch -d
+}
+
 tmpl() {
 	local dir="$HOME/Dev/personal-configs/templates/$1"
 	if [ -z "$1" ] || [ ! -d "$dir" ]; then
