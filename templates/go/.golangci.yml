@@ -1,0 +1,29 @@
+version: "2"
+linters:
+  enable:
+    - errcheck
+    - errorlint
+    - gocritic
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - exhaustive
+    - sloglint
+  settings:
+    gocritic:
+      enable-all: true
+      disabled-checks:
+        - paramTypeCombine
+      settings:
+        hugeParam:
+          sizeThreshold: 256
+    govet:
+      enable-all: true
+      disable:
+        - inline
+formatters:
+  enable:
+    - goimports
+    - golines
+    - gofmt

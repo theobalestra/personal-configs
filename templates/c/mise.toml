@@ -1,0 +1,6 @@
+[tools]
+clang-format = "23.1.6"
+
+[tasks.build]
+description = "Build"
+run = "clang -std=c23 -Wall -Wextra -g main.c -o ./main"

@@ -46,3 +46,12 @@ c() {
 	subl "$HOME/$@"
 }
 
+tmpl() {
+	local dir="$HOME/Dev/personal-configs/templates/$1"
+	if [ -z "$1" ] || [ ! -d "$dir" ]; then
+		echo "Usage: tmpl <$(ls "$HOME/Dev/personal-configs/templates" | tr '\n' '|' | sed 's/|$//')>"
+		return 1
+	fi
+	rsync -a --ignore-existing "$dir/" .
+}
+

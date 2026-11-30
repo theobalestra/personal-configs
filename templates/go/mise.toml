@@ -1,0 +1,52 @@
+[tools]
+go = "1.27.4"
+golangci-lint = "2.15.0"
+staticcheck = "2026.2.2"
+air = "1.67.4"
+"go:golang.org/x/vuln/cmd/govulncheck" = "1.10.0"
+"go:golang.org/x/tools/cmd/deadcode" = "0.53.0"
+"go:github.com/oligot/go-mod-upgrade" = "0.13.0"
+"go:golang.org/x/tools/gopls" = "0.24.0"
+"go:golang.org/x/tools/cmd/goimports" = "0.53.0"
+"go:github.com/go-delve/delve/cmd/dlv" = "1.27.2"
+
+[tasks.format]
+description = "formats the application"
+run = ["go fix ./...", "go fmt ./...", "golangci-lint fmt"]
+
+[tasks.tidy]
+description = "tidies and verifies the application"
+run = ["go mod tidy -v", "go mod verify"]
+
+[tasks.verify]
+description = "verifies the code"
+run = [
+	"go vet ./...",
+	"staticcheck -checks=all,-ST1000,-ST1021,-U1000 ./...",
+	"govulncheck ./...",
+	"golangci-lint run",
+	"deadcode ./...",
+]
+
+[tasks.audit]
+description = "Run quality control checks"
+depends = ["tidy", "format", "verify"]
+
+[tasks.upgradeable]
+description = "runs interactive upgrade runner"
+run = "go-mod-upgrade"
+
+[tasks."build:tmp"]
+hide = true
+description = "builds the app"
+run = "go build -o=/tmp/bin/app ."
+
+[tasks.dev]
+description = "runs a hot reloaded version of the app"
+run = '''
+air \
+	--build.cmd "mise run build:tmp" --build.entrypoint "/tmp/bin/app" --build.delay "100" \
+	--build.exclude_dir "" \
+	--build.include_ext "go, tpl, tmpl, html, css, scss, js, ts, sql" \
+	--misc.clean_on_exit "true"
+'''
