@@ -91,6 +91,11 @@ link_mise() {
     ln -sf "$HOME/Dev/personal-configs/mise/config.toml" "$HOME/.config/mise/config.toml"
 }
 
+link_antigravity() {
+    mkdir -p "$HOME/.gemini"
+    ln -sf "$HOME/Dev/personal-configs/antigravity/GEMINI.md" "$HOME/.gemini/GEMINI.md"
+}
+
 configure_macos() {
     defaults write com.apple.dock autohide -bool true
     defaults write NSGlobalDomain AppleShowAllExtensions -bool true
@@ -148,4 +153,5 @@ source_zsh
 link_vimrc
 link_sublime
 link_mise
+link_antigravity
 mise install

@@ -10,10 +10,17 @@
 			"segments": [
 				{
 					"background": "#326CE5",
+					"background_templates": [
+						"{{ if or (contains \"Prod\" .Context) (contains \"prod\" .Context) }}#e53935{{ end }}",
+						"{{ if or (contains \"Staging\" .Context) (contains \"stag\" .Context) }}#ffb300{{ end }}"
+					],
 					"foreground": "#011627",
+					"foreground_templates": [
+						"{{ if or (contains \"Prod\" .Context) (contains \"prod\" .Context) }}#ffffff{{ end }}"
+					],
 					"leading_diamond": "\ue0b2",
 					"style": "diamond",
-					"trailing_diamond": "<transparent,#326CE5>\ue0b2</>",
+					"trailing_diamond": "<transparent,background>\ue0b2</>",
 					"type": "kubectl",
 					"template": " \udb84\udcfe {{.Context}}{{if .Namespace}} :: {{.Namespace}}{{end}} ",
 					"options": {
@@ -38,6 +45,12 @@
 				},
 				{
 					"background": "#17D7A0",
+					"background_templates": [
+						"{{ if or (.Working.Changed) (.Staging.Changed) }}#ffeb95{{ end }}",
+						"{{ if and (gt .Ahead 0) (gt .Behind 0) }}#ff9248{{ end }}",
+						"{{ if gt .Ahead 0 }}#b388ff{{ end }}",
+						"{{ if gt .Behind 0 }}#ff9248{{ end }}"
+					],
 					"foreground": "#011627",
 					"leading_diamond": "\ue0b2",
 					"options": {
@@ -146,6 +159,42 @@
 					"trailing_diamond": "<transparent,#58c4dc>\ue0b2</>",
 					"type": "react",
 					"template": "  {{ .Full }} "
+				},
+				{
+					"background": "#00ADD8",
+					"foreground": "#011627",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#00ADD8>\ue0b2</>",
+					"type": "go",
+					"template": " \ue627 {{ .Full }} "
+				},
+				{
+					"background": "#064F8C",
+					"foreground": "#ffffff",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#064F8C>\ue0b2</>",
+					"type": "cmake",
+					"template": " \ue794 {{ .Full }} "
+				},
+				{
+					"background": "#7B42BC",
+					"foreground": "#ffffff",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#7B42BC>\ue0b2</>",
+					"type": "terraform",
+					"template": " \udb84\udc62 {{ .WorkspaceName }} "
+				},
+				{
+					"background": "#0db7ed",
+					"foreground": "#011627",
+					"leading_diamond": "\ue0b2",
+					"style": "diamond",
+					"trailing_diamond": "<transparent,#0db7ed>\ue0b2</>",
+					"type": "docker",
+					"template": " \uf308 {{ .Context }} "
 				}
 			],
 			"type": "prompt"
@@ -190,17 +239,25 @@
 			"newline": true,
 			"segments": [
 				{
+					"foreground_templates": [
+						"{{ if gt .Code 0 }}#e53935{{ end }}"
+					],
 					"options": {
 						"always_enabled": true
 					},
 					"style": "plain",
-					"template": "\u2570\u2500 ",
+					"template": "\u2570\u2500{{ if gt .Code 0 }} {{ .Code }}{{ end }} ",
 					"type": "status"
 				}
 			],
 			"type": "prompt"
 		}
 	],
+	"transient_prompt": {
+		"background": "transparent",
+		"foreground": "#d6deeb",
+		"template": "\u2570\u2500 "
+	},
 	"console_title_template": "{{ .Folder }}",
 	"version": 2
 }
