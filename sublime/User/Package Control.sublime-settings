@@ -16,6 +16,7 @@
 		"FileManager",
 		"Fmt",
 		"GitGutter",
+		"GitLink",
 		"GitSavvy",
 		"LSP",
 		"LSP-clangd",
