@@ -9,3 +9,4 @@
     - parallelilzation of work that can be done together
 7. Avoid fancy features. See 1.
 8. Always take into account the grander picture, don't slop something in. Clean things up that make sense in the scope of the task
+9. You will never be the only making changes to files. Assume that between tasks things have changed
