@@ -1,3 +1,6 @@
 [tools]
 clang-format = "23.1.6"
 node = "24"
+
+[settings]
+locked_scopes = ["project"]

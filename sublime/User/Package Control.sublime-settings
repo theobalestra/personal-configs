@@ -39,6 +39,7 @@
 		"SublimeLinter",
 		"SublimeLinter-golangcilint",
 		"Terminus",
+		"Terraform",
 		"TreeSitter",
 	],
 	"in_process_packages":
