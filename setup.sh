@@ -141,8 +141,8 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask \
     stats \
     sublime-text
 
-mas_install 441258766 #Magnet
-mas_install 1276493162 #Remarkable
+# mas_install 441258766 #Magnet
+# mas_install 1276493162 #Remarkable
 
 login_github
 configure_git
