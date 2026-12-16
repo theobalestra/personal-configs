@@ -69,6 +69,8 @@ source_zsh() {
     if [ "$SOURCE_ZSH" = "1" ]; then
         line='source $HOME/Dev/personal-configs/.zshrc'
         grep -qxF "$line" ~/.zshrc 2>/dev/null || echo "$line" >> ~/.zshrc
+        profile_line='source $HOME/Dev/personal-configs/.zprofile'
+        grep -qxF "$profile_line" ~/.zprofile 2>/dev/null || echo "$profile_line" >> ~/.zprofile
     fi
 }
 
@@ -129,13 +131,14 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew install \
     zsh-autosuggestions
 
 HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask \
+    1password \
     1password-cli \
     discord \
+    docker-desktop \
     font-hack-nerd-font \
     ghostty \
     google-chrome \
     ngrok \
-    orbstack \
     postman \
     spotify \
     stats \
