@@ -26,10 +26,13 @@ login_github() {
     case "${gh_mode:-personal}" in
         bot)
             bot_dir="$HOME/.config/theo-balestra-bot"
-            mkdir -p "$bot_dir"
+            mkdir -p "$bot_dir/hooks" "$HOME/.local/bin"
             ln -sf "$HOME/Dev/personal-configs/theo-balestra-bot/git-credential-helper" "$bot_dir/git-credential-helper"
+            ln -sf "$HOME/Dev/personal-configs/theo-balestra-bot/gh" "$HOME/.local/bin/gh"
+            ln -sf "$HOME/Dev/personal-configs/theo-balestra-bot/hooks/prepare-commit-msg" "$bot_dir/hooks/prepare-commit-msg"
             git config --global user.name "theo-balestra-bot[bot]"
             git config --global user.email "6348945+theo-balestra-bot[bot]@users.noreply.github.com"
+            git config --global core.hooksPath "$bot_dir/hooks"
             git config --global --unset-all credential.https://github.com.helper 2>/dev/null || true
             git config --global credential.https://github.com.helper ""
             git config --global --add credential.https://github.com.helper "$bot_dir/git-credential-helper"

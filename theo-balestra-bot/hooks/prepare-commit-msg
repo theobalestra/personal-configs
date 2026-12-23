@@ -1,0 +1,3 @@
+#!/bin/sh
+git interpret-trailers --in-place --if-exists doNothing \
+  --trailer "Co-authored-by: Théo Balestra <theobalestra@me.com>" "$1"

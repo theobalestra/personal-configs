@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+if [ -z "${GH_TOKEN:-}" ]; then
+  GH_TOKEN=$(printf "host=github.com\n" | "$HOME/.config/theo-balestra-bot/git-credential-helper" get | awk -F= '$1=="password"{print $2}')
+  export GH_TOKEN
+fi
+
+exec /opt/homebrew/bin/gh "$@"
