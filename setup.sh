@@ -160,11 +160,11 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask \
     1password \
     1password-cli \
     discord \
-    docker-desktop \
     font-hack-nerd-font \
     ghostty \
     google-chrome \
     ngrok \
+    orbstack \
     postman \
     rex-app \
     spotify \
