@@ -21,13 +21,36 @@ install_homebrew() {
 }
 
 login_github() {
-    if gh auth status > /dev/null 2>&1; then
-        echo "Already logged in to GitHub CLI"
-    else
-        gh auth login
-        git config --global user.name "Théo Balestra"
-        git config --global user.email "theobalestra@me.com"
-    fi
+    printf "GitHub setup type (personal/bot) [personal]: "
+    read -r gh_mode
+    case "${gh_mode:-personal}" in
+        bot)
+            bot_dir="$HOME/.config/theo-balestra-bot"
+            mkdir -p "$bot_dir"
+            ln -sf "$HOME/Dev/personal-configs/theo-balestra-bot/git-credential-helper" "$bot_dir/git-credential-helper"
+            git config --global user.name "theo-balestra-bot[bot]"
+            git config --global user.email "6348945+theo-balestra-bot[bot]@users.noreply.github.com"
+            git config --global --unset-all credential.https://github.com.helper 2>/dev/null || true
+            git config --global credential.https://github.com.helper ""
+            git config --global --add credential.https://github.com.helper "$bot_dir/git-credential-helper"
+            if [ ! -f "$bot_dir/private-key.pem" ]; then
+                echo "Place the bot private key at $bot_dir/private-key.pem"
+            fi
+            ;;
+        personal)
+            if gh auth status > /dev/null 2>&1; then
+                echo "Already logged in to GitHub CLI"
+            else
+                gh auth login
+                git config --global user.name "Théo Balestra"
+                git config --global user.email "theobalestra@me.com"
+            fi
+            ;;
+        *)
+            echo "Unknown GitHub setup type: $gh_mode (expected 'personal' or 'bot')"
+            return 1
+            ;;
+    esac
 }
 
 install_antigravity() {
@@ -140,9 +163,12 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask \
     google-chrome \
     ngrok \
     postman \
+    rex-app \
     spotify \
     stats \
-    sublime-text
+    sublime-merge \
+    sublime-text \
+    tableplus
 
 # mas_install 441258766 #Magnet
 # mas_install 1276493162 #Remarkable
