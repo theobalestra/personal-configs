@@ -10,3 +10,4 @@
 7. Avoid fancy features. See 1.
 8. Always take into account the grander picture, don't slop something in. Clean things up that make sense in the scope of the task
 9. You will never be the only making changes to files. Assume that between tasks things have changed
+10. When answering or addressing GitHub PR review comments, reply directly on the PR review threads on GitHub (e.g. via `gh api`) in addition to summarizing in chat.
